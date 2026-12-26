@@ -104,7 +104,7 @@ test('profile feed: JSON for the GitHub README and a banner that matches the sit
     expect(w.line).toMatch(/[.!?]$/);
   }
   const d1 = feed.work.find((w: { id: string }) => w.id === 'd1-hoops');
-  expect(d1.code).toBe('https://github.com/shaincarrasco/D1-Basketball-Analytics');
+  expect(d1.code).toBe('https://github.com/shaincarrasco/Sports-Analytics');
   expect(d1.line).toMatch(/\d+(\.\d)?% of [\d,]+ out-of-sample game picks/);
   const svg = await request.get('/profile/banner.svg');
   expect(svg.status()).toBe(200);
@@ -117,6 +117,19 @@ test('D1 Hoops case study shows live numbers and links out', async ({ page }) =>
   await page.goto('/projects/d1-hoops/');
   await expect(page.locator('h1')).toHaveText('D1 Hoops');
   await expect(page.getByText('From the live site, updated')).toHaveCount(1);
-  await expect(page.locator('a[href="https://shaincarrasco.github.io/D1-Basketball-Analytics/"]').first()).toBeVisible();
-  await expect(page.locator('a[href="https://github.com/shaincarrasco/D1-Basketball-Analytics"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://shaincarrasco.github.io/Sports-Analytics/d1-hoops/"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://github.com/shaincarrasco/Sports-Analytics"]').first()).toBeVisible();
+});
+
+test('Polymarket stats on the Now page and in the profile feed', async ({ page, request }) => {
+  const feed = await (await request.get('/profile.json')).json();
+  expect(feed.polymarket.username).toBe('chic');
+  expect(feed.polymarket.url).toBe('https://polymarket.us/profile/@chic');
+  expect(feed.polymarket.pnl).toMatch(/^[+-]\$/);
+  await page.goto('/now/');
+  const s = page.locator('#polymarket');
+  await expect(s.getByRole('heading', { name: 'On Polymarket' })).toBeVisible();
+  await expect(s.locator('a[href="https://polymarket.us/profile/@chic"]').first()).toBeVisible();
+  await expect(s.getByText(feed.polymarket.pnl, { exact: true })).toBeVisible();
+  await expect(s.getByRole('img', { name: /last 7 days/ })).toHaveCount(1);
 });

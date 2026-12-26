@@ -2,6 +2,7 @@ import { getCollection } from 'astro:content';
 import { SITE, FEATURED, PROFILE_EXTRA } from '../site';
 import { metricsOf } from './live';
 import { THEME } from './theme';
+import { polymarket } from './polymarket';
 
 const abs = (href: string) => new URL(href, SITE.url).toString();
 const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
@@ -33,5 +34,15 @@ export async function profileFeed() {
     bannerLine,
     theme: THEME,
     work,
+    polymarket: polymarket && {
+      url: polymarket.url,
+      username: polymarket.username,
+      asOf: polymarket.asOf,
+      pnl: polymarket.pnl?.text ?? null,
+      volume: polymarket.volume,
+      week: polymarket.week?.pnl?.text ?? null,
+      openPositions: polymarket.openPositions,
+      page: abs('/now/#polymarket'),
+    },
   };
 }

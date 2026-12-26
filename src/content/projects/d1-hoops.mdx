@@ -1,20 +1,20 @@
 ---
 title: D1 Hoops
-tagline: Free analytics for every NCAA Division I men's basketball team. Opponent-adjusted power ratings, walk-forward game predictions graded in public, team and player pages, a matchup simulator, and a chart engine that also runs tennis, soccer and football.
-short: "Power ratings and game predictions for all 365 D-I basketball teams, graded in public every day. The same chart engine runs tennis, soccer and football."
+tagline: Free analytics for every NCAA Division I men's basketball team. Opponent-adjusted power ratings, walk-forward game predictions graded in public, team and player pages, and a matchup simulator. Built from shared blocks that also run Baseline for pro tennis and The Install for the NFL.
+short: "Power ratings and game predictions for all 365 D-I basketball teams, graded in public every day. Sister sites cover pro tennis and the NFL."
 status: live
 visibility: public
 category: product
-repo: https://github.com/shaincarrasco/D1-Basketball-Analytics
-live: https://shaincarrasco.github.io/D1-Basketball-Analytics/
-stack: [Next.js, TypeScript, Rust, GitHub Actions, GitHub Pages, Vitest]
+repo: https://github.com/shaincarrasco/Sports-Analytics
+live: https://shaincarrasco.github.io/Sports-Analytics/d1-hoops/
+stack: [Next.js, TypeScript, Python, LightGBM, Rust, GitHub Actions, GitHub Pages, Vitest]
 metrics:
-  - { value: "78.3%", label: "of 568 out-of-sample game picks right this season (walk-forward backtest)", source: "https://shaincarrasco.github.io/D1-Basketball-Analytics/data/model-2027.json" }
-  - { value: "365", label: "Division I teams rated by the model, refreshed hourly in season", source: "https://shaincarrasco.github.io/D1-Basketball-Analytics/data/model-2027.json" }
-  - { value: "10.9", label: "points mean absolute error on the predicted margin", source: "https://shaincarrasco.github.io/D1-Basketball-Analytics/data/model-2027.json" }
+  - { value: "74.8%", label: "of 2,150 out-of-sample game picks right this season (walk-forward backtest)", source: "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops/data/model-2027.json" }
+  - { value: "365", label: "Division I teams rated by the model, refreshed hourly in season", source: "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops/data/model-2027.json" }
+  - { value: "10.0", label: "points mean absolute error on the predicted margin", source: "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops/data/model-2027.json" }
 accent: amber
 image: shots/d1-hoops.png
-imageAlt: "D1 Hoops on a Saturday in November: today's 72 games ranked by watchability, with win probabilities and last night's upsets."
+imageAlt: "D1 Hoops' Today page: the day's games with tip times and TV, recent finals with upsets flagged, and the injury wire."
 order: 3
 year: 2026
 ---
@@ -31,7 +31,7 @@ DHR v2 is a ridge-regularised, opponent-adjusted rating for offence, defence and
 
 ## More than basketball
 
-The player rankings, chart gallery and chart builder run on a sport-agnostic engine. Each sport is a pack of stats, filters, ranking lenses and charts that a validator checks. College basketball runs on live data; pro tennis, club soccer and college football packs run in the [sport lab](https://shaincarrasco.github.io/D1-Basketball-Analytics/lab/sports/) on clearly fictional sample players until real feeds are wired in.
+The repo became a [hub of sports sites](https://shaincarrasco.github.io/Sports-Analytics/) built from shared blocks. [Baseline](https://shaincarrasco.github.io/Sports-Analytics/tennis/) covers the ATP and WTA tours. Its model, Deuce, blends surface-aware Elo with player features in a calibrated LightGBM model and writes a brief on each player's upsides and downsides before every match. It is graded walk-forward like D1 Hoops, and beats plain Elo on accuracy and Brier score. [The Install](https://shaincarrasco.github.io/Sports-Analytics/nfl/) replays every NFL game from above with player and team stats, formations and a playbook that teaches it.
 
 ## How it runs
 
