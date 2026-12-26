@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Polymarket from '../components/Polymarket.astro';
 const updated = '8 November 2026';
 const groups: [string, [string, string][]][] = [
   ['This month', [
@@ -32,5 +33,6 @@ const groups: [string, [string, string][]][] = [
         </ul>
       </section>
     ))}
+    <Polymarket />
   </div>
 </Base>

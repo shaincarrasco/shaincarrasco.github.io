@@ -1,11 +1,11 @@
 {
   "d1-hoops": {
-    "asOf": "2026-11-14T17:16:55.998Z",
-    "source": "https://shaincarrasco.github.io/D1-Basketball-Analytics/data/model-2027.json",
+    "asOf": "2026-12-22T18:09:50.766Z",
+    "source": "https://shaincarrasco.github.io/Sports-Analytics/d1-hoops/data/model-2027.json",
     "metrics": [
       {
-        "value": "78.3%",
-        "label": "of 568 out-of-sample game picks right this season (walk-forward backtest)",
+        "value": "74.8%",
+        "label": "of 2,150 out-of-sample game picks right this season (walk-forward backtest)",
         "kind": "measured"
       },
       {
@@ -14,10 +14,268 @@
         "kind": "measured"
       },
       {
-        "value": "10.9",
+        "value": "10.0",
         "label": "points mean absolute error on the predicted margin",
         "kind": "measured"
+      },
+      {
+        "value": "65.0%",
+        "label": "of 19,722 pro tennis matches called right by Baseline's model, walk-forward (plain Elo: 63.2%)",
+        "kind": "measured",
+        "source": "https://shaincarrasco.github.io/Sports-Analytics/tennis/data/app/model.json"
       }
     ]
+  },
+  "polymarket": {
+    "asOf": "2026-12-26T13:21:24.734Z",
+    "url": "https://polymarket.us/profile/@chic",
+    "username": "chic",
+    "joined": "March 2026",
+    "pnl": {
+      "text": "+$2.5K",
+      "direction": "up"
+    },
+    "volume": "$25.9K",
+    "week": {
+      "pnl": {
+        "text": "+$1,360.76",
+        "direction": "up"
+      },
+      "trend": [
+        {
+          "at": 1797692400,
+          "pnl": 1170.32
+        },
+        {
+          "at": 1797703200,
+          "pnl": 1170.32
+        },
+        {
+          "at": 1797714000,
+          "pnl": 1115.72
+        },
+        {
+          "at": 1797724800,
+          "pnl": 1098.95
+        },
+        {
+          "at": 1797735600,
+          "pnl": 1074.9
+        },
+        {
+          "at": 1797746400,
+          "pnl": 2061.01
+        },
+        {
+          "at": 1797757200,
+          "pnl": 2061.01
+        },
+        {
+          "at": 1797768000,
+          "pnl": 2061.01
+        },
+        {
+          "at": 1797778800,
+          "pnl": 2061.01
+        },
+        {
+          "at": 1797789600,
+          "pnl": 2061.01
+        },
+        {
+          "at": 1797800400,
+          "pnl": 2061.01
+        },
+        {
+          "at": 1797811200,
+          "pnl": 1123.25
+        },
+        {
+          "at": 1797822000,
+          "pnl": 1110.46
+        },
+        {
+          "at": 1797832800,
+          "pnl": 1063.78
+        },
+        {
+          "at": 1797843600,
+          "pnl": 1055
+        },
+        {
+          "at": 1797854400,
+          "pnl": 1055
+        },
+        {
+          "at": 1797865200,
+          "pnl": 1055
+        },
+        {
+          "at": 1797876000,
+          "pnl": 1037.75
+        },
+        {
+          "at": 1797886800,
+          "pnl": 1037.75
+        },
+        {
+          "at": 1797897600,
+          "pnl": 1020.73
+        },
+        {
+          "at": 1797908400,
+          "pnl": 1020.73
+        },
+        {
+          "at": 1797919200,
+          "pnl": 1020.73
+        },
+        {
+          "at": 1797930000,
+          "pnl": 1016.61
+        },
+        {
+          "at": 1797940800,
+          "pnl": 1016.61
+        },
+        {
+          "at": 1797951600,
+          "pnl": 1016.61
+        },
+        {
+          "at": 1797962400,
+          "pnl": 1016.61
+        },
+        {
+          "at": 1797973200,
+          "pnl": 1016.61
+        },
+        {
+          "at": 1797984000,
+          "pnl": 1016.61
+        },
+        {
+          "at": 1797994800,
+          "pnl": 1007.98
+        },
+        {
+          "at": 1798005600,
+          "pnl": 1007.98
+        },
+        {
+          "at": 1798016400,
+          "pnl": 1007.98
+        },
+        {
+          "at": 1798027200,
+          "pnl": 1007.98
+        },
+        {
+          "at": 1798038000,
+          "pnl": 999.12
+        },
+        {
+          "at": 1798048800,
+          "pnl": 999.12
+        },
+        {
+          "at": 1798059600,
+          "pnl": 999.12
+        },
+        {
+          "at": 1798070400,
+          "pnl": 990.58
+        },
+        {
+          "at": 1798081200,
+          "pnl": 990.58
+        },
+        {
+          "at": 1798092000,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798102800,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798113600,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798124400,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798135200,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798146000,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798156800,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798167600,
+          "pnl": 1252.05
+        },
+        {
+          "at": 1798178400,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798189200,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798200000,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798210800,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798221600,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798232400,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798243200,
+          "pnl": 1148.07
+        },
+        {
+          "at": 1798254000,
+          "pnl": 1139.44
+        },
+        {
+          "at": 1798264800,
+          "pnl": 2505.71
+        },
+        {
+          "at": 1798275600,
+          "pnl": 2531.08
+        },
+        {
+          "at": 1798286400,
+          "pnl": 2531.08
+        },
+        {
+          "at": 1798291284,
+          "pnl": 2531.08
+        }
+      ],
+      "bestDay": {
+        "date": "Aug 30, 2026",
+        "pnl": "+$2,964.79"
+      }
+    },
+    "openPositions": 4
   }
 }

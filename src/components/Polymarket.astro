@@ -1,0 +1,37 @@
+---
+import Stat from './Stat.astro';
+import { polymarket as pm, sparkPath } from '../lib/polymarket';
+const W = 560, H = 96;
+const path = pm?.week ? sparkPath(pm.week.trend, W, H) : '';
+const asOf = pm ? new Date(pm.asOf).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : '';
+const stats = pm
+  ? ([
+      pm.pnl && [pm.pnl.text, 'all-time profit and loss'],
+      pm.volume && [pm.volume, 'traded'],
+      pm.week?.pnl && [pm.week.pnl.text, 'in the last 7 days'],
+      pm.openPositions != null && [String(pm.openPositions), pm.openPositions === 1 ? 'open position' : 'open positions'],
+    ].filter(Boolean) as [string, string][])
+  : [];
+---
+{pm && (
+  <section class="mt-14" id="polymarket" aria-labelledby="polymarket-h">
+    <h2 id="polymarket-h" class="border-b border-rule pb-4 text-2xl font-semibold">On Polymarket</h2>
+    <p class="mt-5 max-w-2xl text-lg text-chalk-dim">
+      I trade on Polymarket US as <a href={pm.url} class="link text-chalk">@{pm.username}</a>{pm.joined && `, since ${pm.joined}`}.
+      These are the public numbers from my profile, pulled every day.
+    </p>
+    <div class="mt-8 grid grid-cols-2 gap-8 md:grid-cols-4">
+      {stats.map(([v, l]) => <Stat value={v} label={l} source={pm.url} />)}
+    </div>
+    {path && (
+      <figure class="mt-10">
+        <svg viewBox={`0 0 ${W} ${H}`} class="h-24 w-full max-w-[560px]" role="img" aria-label={`Profit and loss over the last 7 days${pm.week?.pnl ? `, ${pm.week.pnl.text}` : ''}.`} preserveAspectRatio="none">
+          <path d={path} fill="none" stroke="var(--color-amber)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
+        </svg>
+        <figcaption class="mt-3 text-sm text-chalk-dim">
+          Profit and loss over the last 7 days, as charted on the profile.{pm.week?.bestDay && ` Best day: ${pm.week.bestDay.pnl} on ${pm.week.bestDay.date}.`} Updated {asOf}. Past results don't predict future ones.
+        </figcaption>
+      </figure>
+    )}
+  </section>
+)}
